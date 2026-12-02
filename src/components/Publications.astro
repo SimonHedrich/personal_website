@@ -1,0 +1,44 @@
+---
+/** Publication list with a copy-BibTeX button per entry. */
+import { publications } from '../data/publications';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+<ul class="pubs" data-copied={s.copied} data-failed={s.copyFailed}>
+  {publications.map((p) => (
+    <li>
+      <span class="yr meta">{p.year}</span>
+      <span class="t">
+        {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}
+        <span class="v">{p.venue[lang]}</span>
+      </span>
+      <span class="act">{p.bibtex && <button class="btn" type="button" data-bib={p.bibtex}>{s.copyBibtex}</button>}</span>
+    </li>
+  ))}
+</ul>
+<p class="toast meta" role="status" hidden></p>
+<script>
+  const list = document.querySelector<HTMLElement>('.pubs');
+  const toast = document.querySelector<HTMLElement>('.toast');
+  let timer: number | undefined;
+  const show = (msg: string) => { if (!toast) return; toast.textContent = msg; toast.hidden = false; clearTimeout(timer); timer = window.setTimeout(() => (toast.hidden = true), 1800); };
+  list?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-bib]');
+    if (!b) return;
+    navigator.clipboard?.writeText(b.dataset.bib!).then(() => show(list.dataset.copied!), () => show(list.dataset.failed!));
+  });
+</script>
+<style>
+  .pubs { list-style: none; margin: 0; padding: 0; display: grid; }
+  .pubs li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .pubs li:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 560px) { .pubs li { grid-template-columns: 3rem minmax(0, 1fr); } .act { grid-column: 2; } }
+  .yr { font-variant-numeric: tabular-nums; }
+  .t { min-width: 0; }
+  .v { display: block; color: var(--muted); font-size: .9em; }
+  .btn { font: 400 12px/1 var(--meta); color: var(--muted); background: none; cursor: pointer; border: 1px solid var(--line); border-radius: 2px; padding: 4px 7px; white-space: nowrap; }
+  .btn:hover { color: var(--fg); border-color: var(--fg); }
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 14px; border-radius: 3px; margin: 0; }
+</style>

@@ -1,0 +1,77 @@
+---
+/** Imprint and privacy policy. German text is binding; the English page is a translation. */
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'imprint' | 'privacy' }
+const { lang, page } = Astro.props;
+const s = t(lang);
+const title = page === 'imprint' ? s.imprint : s.privacy;
+---
+<Base title={title}>
+  <article class="prose legal">
+    <h1 class="display">{title}</h1>
+    {page === 'imprint' && lang === 'de' && (
+      <>
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <p>Simon Hedrich<br />Am Wald 28<br />76149 Karlsruhe<br />Deutschland</p>
+        <h2>Kontakt</h2>
+        <p>E-Mail: simon@simonhedrich.de</p>
+        <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+        <p>Simon Hedrich, Anschrift wie oben.</p>
+        <h2>Haftung für Links</h2>
+        <p>Diese Website enthält Links zu externen Websites, auf deren Inhalte ich keinen Einfluss habe. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entferne ich solche Links umgehend.</p>
+      </>
+    )}
+    {page === 'imprint' && lang === 'en' && (
+      <>
+        <p class="note">Translation for convenience; the <a href="/de/imprint/">German imprint</a> is binding.</p>
+        <h2>Information according to § 5 DDG (German Digital Services Act)</h2>
+        <p>Simon Hedrich<br />Am Wald 28<br />76149 Karlsruhe<br />Germany</p>
+        <h2>Contact</h2>
+        <p>Email: simon@simonhedrich.de</p>
+        <h2>Responsible for content according to § 18 (2) MStV</h2>
+        <p>Simon Hedrich, address as above.</p>
+        <h2>Links</h2>
+        <p>This website links to external websites whose content I do not control. Their providers are responsible for that content. I remove such links as soon as I learn of an infringement.</p>
+      </>
+    )}
+    {page === 'privacy' && lang === 'de' && (
+      <>
+        <h2>Verantwortlicher</h2>
+        <p>Simon Hedrich, Am Wald 28, 76149 Karlsruhe, simon@simonhedrich.de</p>
+        <h2>Hosting über GitHub Pages</h2>
+        <p>Diese Website wird von GitHub Pages ausgeliefert, einem Dienst der GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. Beim Aufruf einer Seite verarbeitet GitHub technisch notwendige Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Adresse sowie Browser- und Betriebssystemangaben, um die Website auszuliefern und ihre Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. Dabei können Daten in die USA übermittelt werden. GitHub ist unter dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Details: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+        <h2>Keine Cookies, kein Tracking</h2>
+        <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriftarten werden vom eigenen Server geladen, es werden keine Inhalte von Drittanbietern eingebunden.</p>
+        <h2>Speicherung der Design-Einstellung</h2>
+        <p>Wenn Sie zwischen hellem und dunklem Design wechseln, wird Ihre Wahl im lokalen Speicher Ihres Browsers (localStorage) abgelegt, damit sie beim nächsten Besuch erhalten bleibt. Diese Information verlässt Ihr Gerät nicht. Die Speicherung ist für die von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können sie jederzeit über die Browser-Einstellungen löschen.</p>
+        <h2>Kontakt per E-Mail</h2>
+        <p>Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und lösche sie, wenn sie dafür nicht mehr benötigt werden.</p>
+        <h2>Ihre Rechte</h2>
+        <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
+      </>
+    )}
+    {page === 'privacy' && lang === 'en' && (
+      <>
+        <p class="note">Translation for convenience; the <a href="/de/privacy/">German privacy policy</a> is binding.</p>
+        <h2>Controller</h2>
+        <p>Simon Hedrich, Am Wald 28, 76149 Karlsruhe, Germany, simon@simonhedrich.de</p>
+        <h2>Hosting on GitHub Pages</h2>
+        <p>This website is served by GitHub Pages, a service of GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. When you open a page, GitHub processes technically necessary data, in particular your IP address, the date and time of the request, the requested address and browser and operating-system details, in order to deliver the website and keep it secure. The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is a secure and reliable website. Data may be transferred to the USA. GitHub is certified under the EU-US Data Privacy Framework (Art. 45 GDPR). Details: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>
+        <h2>No cookies, no tracking</h2>
+        <p>This website sets no cookies and uses no analytics or tracking services. Fonts are served from this website; no third-party content is embedded.</p>
+        <h2>Theme setting</h2>
+        <p>If you switch between the light and the dark theme, your choice is stored in your browser's local storage so that it is kept for your next visit. This information never leaves your device. Storing it is necessary for the function you asked for (§ 25(2) No. 2 TDDDG). You can delete it at any time in your browser settings.</p>
+        <h2>Contact by email</h2>
+        <p>If you email me, I process your details to answer your request (Art. 6(1)(b) or (f) GDPR) and delete them once they are no longer needed for that.</p>
+        <h2>Your rights</h2>
+        <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR). You can also lodge a complaint with a data-protection supervisory authority, for example the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg.</p>
+      </>
+    )}
+  </article>
+</Base>
+<style>
+  .legal h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 .5em; }
+  .legal h2 { font-size: 1.15rem; margin-top: 1.8em; }
+  .note { color: var(--muted); font-size: 15px; }
+</style>

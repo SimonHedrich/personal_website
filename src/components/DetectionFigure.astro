@@ -1,0 +1,50 @@
+---
+/**
+ * The site's one computer-vision moment: hovering (or focusing) the image draws a detection
+ * box with a label around the subject. Box position in percent of the image.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { src: ImageMetadata; alt: string; label: string; box: { x: number; y: number; w: number; h: number }; caption?: string; figLabel?: string }
+const { src, alt, label, box, caption, figLabel } = Astro.props;
+---
+<figure class="det-fig">
+  <div class="hot" tabindex="0" aria-label={alt}>
+    <Image src={src} alt="" widths={[480]} sizes="(max-width: 760px) 100vw, 460px" loading="eager" />
+    <div class="det" style={`--x:${box.x}%;--y:${box.y}%;--w:${box.w}%;--h:${box.h}%`}><span>{label}</span></div>
+  </div>
+  {caption && <figcaption>{figLabel && <b>{figLabel}</b>}{caption}</figcaption>}
+</figure>
+<style>
+  .det-fig { margin: 0; display: grid; gap: 8px; min-width: 0; }
+  .hot { position: relative; overflow: hidden; border: 1px solid var(--line); outline: none; cursor: crosshair; background: var(--line); }
+  .hot img { width: 100%; }
+  .hot:focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .det { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); pointer-events: none; }
+  .det::before, .det::after { content: ''; position: absolute; inset: 0; }
+  .det::before { border: 1.5px solid var(--box); opacity: .35; transition: opacity .25s ease; }
+  .det::after {
+    --c: 16px;
+    background:
+      linear-gradient(var(--box), var(--box)) top left / var(--c) 3px no-repeat,
+      linear-gradient(var(--box), var(--box)) top left / 3px var(--c) no-repeat,
+      linear-gradient(var(--box), var(--box)) top right / var(--c) 3px no-repeat,
+      linear-gradient(var(--box), var(--box)) top right / 3px var(--c) no-repeat,
+      linear-gradient(var(--box), var(--box)) bottom left / var(--c) 3px no-repeat,
+      linear-gradient(var(--box), var(--box)) bottom left / 3px var(--c) no-repeat,
+      linear-gradient(var(--box), var(--box)) bottom right / var(--c) 3px no-repeat,
+      linear-gradient(var(--box), var(--box)) bottom right / 3px var(--c) no-repeat;
+    transform: scale(1.12); opacity: 0; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .2s ease;
+  }
+  .det span {
+    position: absolute; left: 0; top: 0; font: 500 11.5px/1 var(--meta); color: var(--box-ink); background: var(--box);
+    padding: 4px 6px; white-space: nowrap; opacity: 0; transform: translateY(-3px); transition: opacity .2s ease .1s, transform .2s ease .1s;
+  }
+  .hot:hover .det::before, .hot:focus .det::before { opacity: 1; }
+  .hot:hover .det::after, .hot:focus .det::after { transform: none; opacity: 1; }
+  .hot:hover .det span, .hot:focus .det span { opacity: 1; transform: none; }
+  @media (hover: none) { .det::before, .det::after, .det span { opacity: 1; transform: none; } }
+  figcaption { font-size: 14px; color: var(--muted); }
+  figcaption b { font: 500 12.5px/1 var(--meta); color: var(--fg); margin-right: 8px; }
+</style>

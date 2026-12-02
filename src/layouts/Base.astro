@@ -1,0 +1,115 @@
+---
+/**
+ * Page shell: head (title, description, hreflang, canonical), header with navigation,
+ * language switch and theme toggle, footer with contact and legal links.
+ */
+import '../styles/global.css';
+import { t, localize, langOf, switchPath, type Lang } from '../i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const lang: Lang = langOf(path);
+const s = t(lang);
+const other = switchPath(path);
+const site = Astro.site!;
+const enPath = lang === 'en' ? path : other;
+const dePath = lang === 'de' ? path : other;
+const fullTitle = title ? `${title} · Simon Hedrich` : 'Simon Hedrich';
+const desc = description ?? s.lede;
+const nav = [
+  { href: localize('/projects/', lang), label: s.navWork },
+  { href: localize('/cv/', lang), label: s.navCv },
+  { href: '#contact', label: s.navContact },
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(path, site)} />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, site)} />
+    <link rel="alternate" hreflang="de" href={new URL(dePath, site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(enPath, site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try { const th = localStorage.getItem('theme'); if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th; } catch {}
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="nav">
+        <a class="who" href={localize('/', lang)}>Simon Hedrich</a>
+        <nav aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main'}>
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><a class="lang" href={other} hreflang={lang === 'en' ? 'de' : 'en'} lang={lang === 'en' ? 'de' : 'en'} title={s.otherLang}>{s.otherLangShort}</a></li>
+            <li>
+              <button class="theme" type="button" data-light={s.themeToLight} data-dark={s.themeToDark} aria-label={s.themeToDark}>
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="foot" id="contact">
+        <div class="foot-contact">
+          <h2 class="section-title">{s.contact}</h2>
+          <p><span class="mail">simon@simonhedrich.de</span></p>
+          <ul class="foot-links">
+            <li><a href="https://github.com/SimonHedrich" rel="me noopener" target="_blank">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/simon-hedrich/" rel="me noopener" target="_blank">LinkedIn</a></li>
+          </ul>
+        </div>
+        <ul class="foot-legal meta">
+          <li><a href={localize('/imprint/', lang)}>{s.imprint}</a></li>
+          <li><a href={localize('/privacy/', lang)}>{s.privacy}</a></li>
+          <li>© {new Date().getFullYear()} Simon Hedrich</li>
+        </ul>
+      </footer>
+    </div>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('button.theme');
+      const root = document.documentElement;
+      const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      const label = () => { if (btn) btn.setAttribute('aria-label', isDark() ? btn.dataset.light! : btn.dataset.dark!); };
+      label();
+      btn?.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+        label();
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+    </script>
+  </body>
+</html>
+
+<style>
+  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .who { font: 600 17px/1 var(--display); text-decoration: none; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font: 400 12.5px/1 var(--meta); }
+  .nav ul a { color: var(--muted); text-decoration: none; }
+  .nav ul a:hover { color: var(--fg); }
+  .lang { border: 1px solid var(--line); padding: 4px 6px; border-radius: 2px; }
+  .theme { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 2px; background: none; color: var(--muted); cursor: pointer; }
+  .theme:hover { color: var(--fg); border-color: var(--fg); }
+  main { display: grid; gap: 56px; min-width: 0; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .foot-contact { display: grid; gap: 10px; }
+  .foot-contact p { margin: 0; }
+  .mail { font: 400 15px/1.4 var(--meta); user-select: all; }
+  .foot-links, .foot-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .foot-legal a { color: var(--muted); }
+</style>

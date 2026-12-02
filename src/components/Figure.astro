@@ -1,0 +1,20 @@
+---
+/** Numbered figure with caption. `plot` puts charts on a light card so they read in dark mode. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { t, type Lang } from '../i18n';
+
+interface Props { src: ImageMetadata; alt: string; caption: string; n?: number; plot?: boolean; lang?: Lang }
+const { src, alt, caption, n, plot = false, lang = 'en' } = Astro.props;
+---
+<figure class:list={['fig', { plot }]}>
+  <div class="frame"><Image src={src} alt={alt} widths={[640, 960, 1400]} sizes="(max-width: 920px) 100vw, 880px" /></div>
+  <figcaption>{n && <b>{t(lang).figure} {n}</b>}{caption}</figcaption>
+</figure>
+<style>
+  .fig { display: grid; gap: 8px; margin-inline: 0; max-width: 100%; }
+  .frame { border: 1px solid var(--line); overflow: hidden; background: var(--line); }
+  .plot .frame { background: var(--plot-bg); padding: 2%; }
+  figcaption { font-size: 14px; line-height: 1.45; color: var(--muted); }
+  figcaption b { font: 500 12.5px/1 var(--meta); color: var(--fg); margin-right: 8px; }
+</style>

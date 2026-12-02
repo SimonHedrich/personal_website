@@ -1,0 +1,68 @@
+---
+title: Echtzeit-Arterkennung auf Embedded-Hardware
+summary: Ein kompakter Detektor, der 225 Säugetierarten auf dem kleinen Chip eines Fernglases findet und benennt, teils mit KI-generierten Bildern trainiert.
+context: Masterarbeit · inovex
+period: 03/2026 – 09/2026
+end: 2026-09
+featured: true
+tags: [PyTorch, Ultralytics YOLO, Knowledge Distillation, Generative KI, ONNX Runtime, MLflow, Docker]
+cover: ../../../assets/master-thesis/hero.jpg
+coverAlt: Illustration eines Fernglases, das auf einen Binturong in einer grünen Detektionsbox blickt; ein Teil des Tiers löst sich in Pixel auf.
+---
+import Figure from '../../../components/Figure.astro';
+import hero from '../../../assets/master-thesis/hero.jpg';
+import generators from '../../../assets/master-thesis/binturong-generators.jpg';
+import ranking from '../../../assets/master-thesis/ranking.png';
+import lion from '../../../assets/master-thesis/lion-prompts.jpg';
+import bands from '../../../assets/master-thesis/bands.png';
+import synthReal from '../../../assets/master-thesis/synthetic-vs-real.png';
+import latency from '../../../assets/master-thesis/latency-vs-map.png';
+
+Ein Fernglas soll die beobachtete Tierart offline direkt auf dem Gerät erkennen. Dafür war ein kompakter Objektdetektor für 225 Säugetierarten nötig, der in Echtzeit auf einem batteriebetriebenen Embedded-Prozessor läuft (Zielplattform Qualcomm QCS605). Zwei Dinge erschwerten das: Die Hardware kann keine großen Modelle ausführen, und für seltene Arten gibt es nur wenige frei lizenzierte Fotos. Die Arbeit untersucht, wie man einen kompakten Detektor unter diesen Bedingungen am besten trainiert. Dabei wurde Knowledge Distillation mit direktem Fine-Tuning verglichen, und KI-generierte Trainingsbilder ergänzten die Daten für schwach vertretene Arten.
+
+<Figure src={hero} alt="Illustration eines Fernglases, das auf einen Binturong in einer grünen Detektionsbox blickt; ein Teil des Tiers löst sich in Pixel auf." n={1} caption="Die Arbeit in einem Bild. KI-generierte Illustration." lang="de" />
+
+**Was ich gemacht habe**
+
+- Trainingsdatensatz aus frei lizenzierten Fotografien (u. a. iNaturalist, GBIF, Wikimedia Commons) aufgebaut, automatisch bereinigt mit MegaDetector, einem Vision-Language-Modell und CLIP: 222.073 echte Fotos nach der Filterung.
+- Zehn Konfigurationen von Bildgeneratoren verglichen, darunter gpt-image-2, Gemini, FLUX.2 und Stable Diffusion 3.5, und 23.850 Bilder für die seltensten Arten erzeugt.
+- Das große Modell SpeciesNet als Lehrermodell feinjustiert und per Knowledge Distillation in kompakte YOLO-Detektoren (YOLO26n, YOLOv5s) übertragen, verglichen mit direktem Training.
+- Evaluation mit gemischtem Testset (real und generiert) aufgebaut und den Domain Shift zwischen beiden analysiert.
+- Modelle exportiert und ihre Geschwindigkeit auf Embedded-Hardware gemessen, mit einem Raspberry Pi als Stellvertreter für den Zielchip.
+- Alle Experimente mit MLflow versioniert, die Trainingsumgebung läuft in Docker.
+
+## Seltene Tiere und ein kleiner Chip
+
+Das erste Problem sind die Daten. Löwen und Rotfüchse wurden millionenfach fotografiert, der Binturong, ein zotteliger Baumbewohner aus Südostasien, nicht. Zu Beginn hatten 114 der 225 Klassen weniger als 100 frei lizenzierte Fotos, 30 gar keines. Auch nach dem Zusammenführen von fünf Quellen blieben den 50 seltensten Klassen im Schnitt rund 67 brauchbare Fotos.
+
+Das zweite Problem ist die Rechenleistung. Die schnellste funktionierende Lösung ist eine Pipeline aus zwei vorhandenen Netzen: Ein Detektor findet „ein Tier", ein Klassifikator benennt jeden Ausschnitt. Das funktioniert, aber der Klassifikator läuft einmal pro Tier, eine Zebraherde kostet also mehr als ein einzelner Fuchs. Die Frage war, ob **ein kleiner Detektor beide Aufgaben übernehmen kann**, wenn ein Teil seiner Trainingsdaten generiert ist.
+
+## Welcher Bildgenerator?
+
+Nach einem Binturong gefragt, zeichneten Open-Weight-Modelle auf der eigenen GPU eher einen kleinen Bären, die API-Modelle dagegen einen Binturong. Um diesen Eindruck mit Zahlen zu belegen, erzeugten zehn Generator-Konfigurationen jeweils dieselben 1.200 Bilder; derselbe YOLO26n-Detektor wurde auf jedem Satz trainiert und auf echten Fotos bewertet.
+
+<Figure src={generators} alt="Drei KI-generierte Binturongs: ein bärenartiges Tier von einem lokalen Modell und zwei überzeugende Binturongs auf Ästen von zwei API-Modellen." n={2} caption="Nach einem Binturong gefragt: ein lokal laufendes Modell (links) und zwei API-Modelle. Alle drei Bilder sind KI-generiert." lang="de" />
+
+<Figure src={ranking} alt="Balkendiagramm: zehn Generator-Konfigurationen nach mAP des Detektors auf echten Fotos; die API-Modelle liegen vorn." n={3} caption="Genauigkeit des Detektors (mAP auf echten Fotos) nach Training auf 1.200 Bildern je Generator. Jedes API-Modell schlug jedes lokale Modell." plot lang="de" />
+
+Zwei Beobachtungen trugen durch die restliche Arbeit. Ein höherer Preis brachte nicht verlässlich bessere Trainingsbilder, sobald das Feld eingegrenzt war. Und der Prompt zählt so viel wie das Modell: Mit einem auf 75 Tokens gekürzten Prompt verloren zwei API-Modelle jeweils fast die Hälfte ihrer Genauigkeit.
+
+<Figure src={lion} alt="Vier KI-generierte Löwen von vier Generatoren, jeweils mit der Zahl der Prompt-Wörter, die der Generator lesen kann, von 4.642 bis 20." n={4} caption="Ein Prompt für einen Löwen, gekürzt auf das, was jeder Generator lesen kann. Alle Bilder sind KI-generiert." lang="de" />
+
+## Wie viel generierte Daten sind zu viel?
+
+Die 225 Klassen wurden nach der Zahl verfügbarer echter Fotos in Bänder eingeteilt. Klassen mit 100 echten und 100 generierten Trainingsbildern erreichten auf echten Fotos eine mAP von 58,8 %, Klassen mit 200 echten Bildern 59,1 %. Die seltensten Klassen, nur mit generierten Bildern trainiert, kamen auf 30,0 %: etwa die Hälfte, aber ohne generierte Bilder würden diese Klassen im Modell ganz fehlen.
+
+<Figure src={bands} alt="Balkendiagramm: mAP auf echten Fotos je Band; gemischte Daten erreichen dasselbe wie rein echte, rein generierte etwa die Hälfte." n={5} caption="Generierte Bilder ersetzten die Hälfte eines kleinen Trainingssatzes fast ohne Verlust, aber nicht den ganzen. (Diagramm auf Englisch)" plot lang="de" />
+
+Ein generiertes Testset dagegen führt in die Irre. Klassen, die auf generierten Testbildern 99 % erreichen, kommen auf echten Fotos auf 30 %. Alle Zahlen der Arbeit beziehen sich deshalb auf echte Fotos.
+
+<Figure src={synthReal} alt="Balkenpaare je Band: mAP auf generierten und auf echten Testbildern; die generierten Werte liegen weit höher." n={6} caption="Werte auf generierten Testbildern sind viel zu hoch. (Diagramm auf Englisch)" plot lang="de" />
+
+## Ein Nano-Detektor statt zwei Netzen
+
+Auf einem Raspberry Pi antwortet der YOLO26n-Detektor mit 2,7 Millionen Parametern in 423 ms und erreicht eine mAP von 52,9 %. Er ist rund 83-mal schneller als das große Referenzsystem aus zwei Netzen und rund 13-mal schneller als die Pipeline aus Detektor und Klassifikator, bei 7 Prozentpunkten weniger mAP. Knowledge Distillation vom großen System half hier nicht: Das destillierte Modell kam auf 47,9 %, das direkt trainierte auf 52,9 %, vermutlich weil die Labels von denselben Modellen stammten, die als Lehrer dienten.
+
+<Figure src={latency} alt="Streudiagramm: mAP gegen Zeit pro Bild auf logarithmischer Achse; YOLO26n liegt oben links, 83-mal schneller als das feinjustierte Ensemble." n={7} caption="Arten-mAP auf echten Fotos gegen die Zeit pro Bild auf einem Raspberry Pi 400 (CPU, FP32). (Diagramm auf Englisch)" plot lang="de" />
+
+Der naheliegende nächste Schritt ist eine 8-Bit-Quantisierung für den DSP des Chips, die in der Arbeit nicht gemessen wurde.

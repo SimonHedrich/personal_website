@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { t, localize, type Lang } from '../i18n';
+interface Props { entry: CollectionEntry<'projects'>; lang: Lang }
+const { entry, lang } = Astro.props;
+const s = t(lang);
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary}>
+  <article class="proj">
+    <header class="head">
+      <a class="back meta" href={localize('/projects/', lang)}>← {s.backToProjects}</a>
+      <span class="meta">{d.context} · {d.period}</span>
+      <h1 class="display">{d.title}</h1>
+      <p class="sum">{d.summary}</p>
+      <ul class="tags" aria-label={s.tech}>{d.tags.map((tg) => <li>{tg}</li>)}</ul>
+      {d.links.length > 0 && (
+        <ul class="links meta" aria-label={s.links}>
+          {d.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+        </ul>
+      )}
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+<style>
+  .proj { display: grid; gap: 36px; }
+  .head { display: grid; gap: 12px; max-width: var(--measure); }
+  .back { color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--fg); }
+  h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.1; }
+  .sum { margin: 0; font-size: 1.12rem; line-height: 1.5; }
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .links a { color: var(--accent); text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+</style>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { cv } from '../data/cv';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const c = cv[lang];
+const sections = [
+  { h: c.headings.experience, items: c.experience },
+  { h: c.headings.education, items: c.education },
+  { h: c.headings.volunteering, items: c.volunteering },
+];
+---
+<Base title={s.cvTitle}>
+  <section class="head">
+    <h1 class="display">{s.cvTitle}</h1>
+    <p>{s.lede}</p>
+  </section>
+  {sections.map((sec) => (
+    <section class="block">
+      <h2 class="section-title">{sec.h}</h2>
+      <ol class="tl">
+        {sec.items.map((e) => (
+          <li>
+            <span class="when meta">{e.period}</span>
+            <div><strong>{e.title}</strong><span class="place">{e.place}</span>{e.note && <span class="note">{e.note}</span>}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <section class="block">
+    <h2 class="section-title">{c.headings.languages}</h2>
+    <ul class="langs">{c.languages.map((l) => <li><strong>{l.name}</strong> <span class="meta">{l.level}</span></li>)}</ul>
+  </section>
+  <section class="block">
+    <h2 class="section-title">{c.headings.skills}</h2>
+    <dl class="skills">
+      {c.skills.map((g) => (<><dt class="meta">{g.group}</dt><dd><ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul></dd></>))}
+    </dl>
+  </section>
+</Base>
+<style>
+  .head { display: grid; gap: 10px; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; }
+  .head p { margin: 0; color: var(--muted); max-width: var(--measure); }
+  .block { display: grid; gap: 14px; }
+  .tl { list-style: none; margin: 0; padding: 0; display: grid; }
+  .tl li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .tl li:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 600px) { .tl li { grid-template-columns: minmax(0, 1fr); } }
+  .when { font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .tl strong { font-weight: 600; display: block; }
+  .place { display: block; color: var(--muted); }
+  .note { display: block; font-size: 15px; margin-top: 2px; }
+  .langs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .langs strong { font-weight: 600; }
+  .skills { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 12px 20px; margin: 0; }
+  @media (max-width: 600px) { .skills { grid-template-columns: minmax(0, 1fr); gap: 6px; } .skills dd { margin-bottom: 10px; } }
+  .skills dt { padding-top: 3px; }
+  .skills dd { margin: 0; }
+</style>
