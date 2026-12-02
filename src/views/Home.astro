@@ -25,10 +25,10 @@ const rest = projects.filter((p) => p !== featured);
     <h2 class="section-title">{s.selectedWork}</h2>
     <article class="featured">
       <div class="text">
-        <span class="meta">{featured.data.context} · {featured.data.period.split(' – ')[1]?.slice(3) ?? ''}</span>
+        <span class="meta">{featured.data.context} · {featured.data.end.slice(0, 4)}</span>
         <h3><a href={localize(`/projects/${slugOf(featured.id)}/`, lang)}>{featured.data.title}</a></h3>
         <p>{featured.data.summary}</p>
-        <ul class="tags">{featured.data.tags.slice(0, 5).map((tg) => <li>{tg}</li>)}</ul>
+        <ul class="tags">{featured.data.tags.slice(0, 3).map((tg) => <li>{tg}</li>)}</ul>
         <a class="more meta" href={localize(`/projects/${slugOf(featured.id)}/`, lang)}>{s.readMore} →</a>
       </div>
       <DetectionFigure

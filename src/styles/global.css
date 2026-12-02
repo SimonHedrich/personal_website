@@ -14,7 +14,7 @@
   --fg: #16191c;
   --muted: #5a6268;
   --line: #d8dcdc;
-  --accent: #1f8a55;
+  --accent: #187347;
   --box: #23935b;
   --box-ink: #ffffff;
   --plot-bg: #ffffff;
@@ -23,7 +23,7 @@
   --body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --meta: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --measure: 66ch;
+  --measure: 60ch;
   --page: 920px;
   color-scheme: light;
 }

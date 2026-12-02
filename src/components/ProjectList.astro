@@ -14,7 +14,7 @@ const slug = (id: string) => id.split('/')[1];
         <h3><a href={localize(`/projects/${slug(p.id)}/`, lang)}>{p.data.title}</a></h3>
         <p class="ctx meta">{p.data.context}</p>
         <p>{p.data.summary}</p>
-        <ul class="tags">{p.data.tags.slice(0, 5).map((tg) => <li>{tg}</li>)}</ul>
+        <ul class="tags">{p.data.tags.slice(0, 3).map((tg) => <li>{tg}</li>)}</ul>
       </div>
     </li>
   ))}

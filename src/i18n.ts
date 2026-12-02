@@ -40,7 +40,6 @@ export const ui = {
     cvTitle: 'Curriculum vitae',
     figure: 'Fig.',
     detLabel: 'binturong · generated image',
-    detHint: 'Hover the image',
   },
   de: {
     navWork: 'Projekte',
@@ -52,7 +51,7 @@ export const ui = {
     themeToDark: 'Zum dunklen Design wechseln',
     kicker: 'Karlsruhe',
     lede: 'Masterstudent der Informatik mit Schwerpunkt Machine Learning, vor allem Computer Vision und LLM-Agenten.',
-    selectedWork: 'Ausgewählte Arbeit',
+    selectedWork: 'Ausgewähltes Projekt',
     moreWork: 'Weitere Projekte',
     allProjects: 'Alle Projekte',
     readMore: 'Zum Projekt',
@@ -74,7 +73,6 @@ export const ui = {
     cvTitle: 'Lebenslauf',
     figure: 'Abb.',
     detLabel: 'Binturong · generiertes Bild',
-    detHint: 'Maus über das Bild bewegen',
   },
 } as const;
 

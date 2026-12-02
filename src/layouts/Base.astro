@@ -66,7 +66,7 @@ const nav = [
       <footer class="foot" id="contact">
         <div class="foot-contact">
           <h2 class="section-title">{s.contact}</h2>
-          <p><span class="mail">simon@simonhedrich.de</span></p>
+          <p><a class="mail" href="mailto:simon@simonhedrich.de">simon@simonhedrich.de</a></p>
           <ul class="foot-links">
             <li><a href="https://github.com/SimonHedrich" rel="me noopener" target="_blank">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/simon-hedrich/" rel="me noopener" target="_blank">LinkedIn</a></li>
@@ -109,7 +109,7 @@ const nav = [
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
   .foot-contact { display: grid; gap: 10px; }
   .foot-contact p { margin: 0; }
-  .mail { font: 400 15px/1.4 var(--meta); user-select: all; }
+  .mail { font: 400 15px/1.4 var(--meta); }
   .foot-links, .foot-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   .foot-legal a { color: var(--muted); }
 </style>
