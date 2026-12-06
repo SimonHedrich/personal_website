@@ -1,0 +1,218 @@
+---
+/**
+ * Travel dates for family and friends: booked flights Frankfurt ⇄ Cancún (26.01./18.06.2027),
+ * the stay in Guadalajara, time difference. Standalone page (no site layout: there is no
+ * English version for the language switch), not linked from the navigation, noindex.
+ * Source: life/mexico/fluege/reisedaten-familie/ in the notes vault.
+ */
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simon in Mexiko · Reisedaten</title>
+<meta name="description" content="Hin- und Rückflug Frankfurt ⇄ Cancún (26.01./18.06.2027), Semester in Guadalajara, Zeitverschiebung.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style is:global>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#17231f,#e6ede9);--muted:light-dark(#56655f,#9aaba4);
+--line:light-dark(#d6ddd8,#2a3832);--soft:light-dark(#f1f5f2,#17211d);--band:light-dark(#1d6b58,#143f34);--band-ink:#f4faf7;
+--af:light-dark(#2f5d9e,#86aee6);--lay:light-dark(#e26b4a,#f08a5d);--ground:light-dark(#c9d3ce,#3a4a43);
+--sand:light-dark(#e3b65a,#c99a3c);--gdl:light-dark(#1d6b58,#4fa98f);--free:light-dark(#9fd2c2,#2d6b5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1000px;margin:0 auto}
+.top{background:var(--band);color:var(--band-ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+h1,h2{font-family:'Source Serif 4 Variable',Georgia,serif;font-weight:650;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(21px,2.4vw,26px);margin-bottom:6px}
+p{margin:0}
+.lede{margin-top:10px;max-width:62ch;font-size:17px;opacity:.92}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));margin-top:22px;border-top:2px solid color-mix(in srgb,var(--band-ink) 60%,transparent)}
+.fg{padding:14px 18px 4px 0}
+.fg .k{font-size:14px;opacity:.9}
+.fg .v{font:600 clamp(26px,3.2vw,36px)/1.1 'JetBrains Mono',monospace;margin-top:4px;white-space:nowrap}
+.fg .d{font-size:14px;opacity:.9}
+.sub{color:var(--muted);font-size:15px;margin-bottom:12px}
+.sec{border-top:1px solid var(--line)}
+.sw{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+.stay{position:relative;margin-top:8px}
+.months{position:relative;height:20px;font:12.5px 'JetBrains Mono',monospace;color:var(--muted)}
+.months span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.bar{position:relative;height:34px;border-radius:5px;overflow:hidden;background:var(--soft)}
+.bar i{position:absolute;top:0;bottom:0}
+.ticks{position:relative;height:10px}
+.ticks i{position:absolute;top:0;width:1px;height:10px;background:var(--line)}
+.dates{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:0 32px}
+.dates li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dates b{font:600 15px 'JetBrains Mono',monospace;white-space:nowrap}
+
+.fig{position:relative;height:150px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px 'IBM Plex Sans',sans-serif;fill:var(--muted)}
+svg .t{font:12.5px 'JetBrains Mono',monospace;fill:var(--ink);font-weight:600}
+.dir+.dir{margin-top:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+td small{display:block;color:var(--muted);font-family:'IBM Plex Sans',sans-serif;font-size:13px;white-space:normal}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin-bottom:6px}
+.note{font-size:14px;color:var(--muted);margin-top:10px;max-width:80ch}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:7px 5px}.dates li{grid-template-columns:6.4em 1fr}}
+footer{font-size:14px;color:var(--muted)}footer a{color:inherit}footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <h1>Simon in Mexiko: 26.&nbsp;Januar bis 19.&nbsp;Juni&nbsp;2027</h1>
+  <p class="lede">Auslandssemester an der Tec de Monterrey in Guadalajara. Hin und zurück mit Air France über Paris, Frankfurt ⇄ Cancún.</p>
+  <div class="figs">
+    <div class="fg"><div class="k">Abflug Frankfurt · Di 26.01.</div><div class="v">10:15</div><div class="d">Terminal 3, Air France über Paris</div></div>
+    <div class="fg"><div class="k">Landung Cancún · Di 26.01.</div><div class="v">18:00</div><div class="d">Ortszeit · in Deutschland Mi 00:00</div></div>
+    <div class="fg"><div class="k">Abflug Cancún · Fr 18.06.</div><div class="v">21:15</div><div class="d">Ortszeit · in Deutschland Sa 04:15</div></div>
+    <div class="fg"><div class="k">Landung Frankfurt · Sa 19.06.</div><div class="v">17:40</div><div class="d">Terminal 3, aus Paris</div></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>Die ganze Zeit</h2>
+  <p class="sub">Erst ein paar Tage Yucatán, dann knapp viereinhalb Monate Guadalajara.</p>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--sand)"></span>Yucatán / Cancún</span>
+    <span><span class="sw" style="background:var(--ground)"></span>Guadalajara</span>
+    <span><span class="sw" style="background:var(--gdl)"></span>Vorlesungen</span>
+    <span><span class="sw" style="background:var(--free)"></span>unterrichtsfrei</span>
+  </div>
+  <div class="stay" id="stay"></div>
+  <ul class="dates">
+    <li><b>Di 26.01.</b><span>Flug nach Cancún, danach Yucatán (Valladolid, Mérida)</span></li>
+    <li><b>30./31.01.</b><span>Inlandsflug nach Guadalajara</span></li>
+    <li><b>02.–05.02.</b><span>Orientierungswoche an der Uni</span></li>
+    <li><b>Mo 08.02.</b><span>Erster Vorlesungstag</span></li>
+    <li><b>13.–28.03.</b><span>Unterrichtsfrei: Tec Week und Semana Santa (Ostern)</span></li>
+    <li><b>Fr 11.06.</b><span>Semesterende, Prüfungen davor</span></li>
+    <li><b>ca. 17.06.</b><span>Von Guadalajara zurück nach Cancún</span></li>
+    <li><b>Fr 18.06.</b><span>Rückflug, Landung in Frankfurt Sa 19.06. um 17:40</span></li>
+  </ul>
+</div></section>
+
+<section class="band sec"><div class="in">
+  <div class="legend">
+    <span><span class="sw" style="background:var(--af)"></span>Flug</span>
+    <span><span class="sw" style="background:var(--lay)"></span>Umsteigen in Paris (CDG)</span>
+  </div>
+  <div class="dir">
+    <h2>Hinflug · Di 26.01.</h2>
+    <p class="sub">Oben deutsche Zeit, unten Zeit in Cancún (6 Stunden zurück).</p>
+    <div class="fig" id="out"></div>
+  </div>
+  <div class="dir">
+    <h2>Rückflug · Fr 18.06., über Nacht</h2>
+    <p class="sub">Oben deutsche Zeit, unten Zeit in Cancún (7 Stunden zurück).</p>
+    <div class="fig" id="back"></div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="in two">
+  <div>
+    <h2>Die Flüge</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Datum</th><th>Flug</th><th>Strecke</th></tr></thead>
+      <tbody>
+        <tr><td>Di 26.01.</td><td class="n">AF1519</td><td class="n">Frankfurt 10:15 → Paris 11:45<small>Embraer 190, 1 h 30</small></td></tr>
+        <tr><td>Di 26.01.</td><td class="n">AF650</td><td class="n">Paris 12:45 → Cancún 18:00<small>Boeing 777, 11 h 15</small></td></tr>
+        <tr><td>Fr 18.06.</td><td class="n">AF651</td><td class="n">Cancún 21:15 → Paris 13:55<small>Boeing 777, 9 h 40, Ankunft Sa 19.06.</small></td></tr>
+        <tr><td>Sa 19.06.</td><td class="n">AF1318</td><td class="n">Paris 16:20 → Frankfurt 17:40<small>Embraer 190, 1 h 20</small></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Alle Zeiten Ortszeit. Live verfolgen: Flugnummer bei Google oder auf flightradar24.com eingeben.</p>
+  </div>
+  <div>
+    <h2>Gut zu wissen</h2>
+    <ul>
+      <li><b>Zeitverschiebung Guadalajara:</b> 7 Stunden zurück, ab 28.03. (Sommerzeit bei uns) 8 Stunden. Mittag in Deutschland ist dort 5 bzw. 4 Uhr früh.</li>
+      <li><b>Cancún</b> liegt eine Stunde vor Guadalajara: 6 bzw. 7 Stunden hinter Deutschland.</li>
+      <li><b>Uni:</b> Tecnológico de Monterrey, Campus Guadalajara, Av. General Ramón Corona 2514, Zapopan, Jalisco.</li>
+      <li><b>Notfall:</b> International Office der Uni, +52 33 1411 7327.</li>
+      <li><b>Wohnadresse</b> in Guadalajara schicke ich, sobald sie feststeht.</li>
+      <li>Der Rückflug kann sich um ein paar Tage verschieben, falls die Uni die Noten später veröffentlicht.</li>
+    </ul>
+  </div>
+</div></section>
+
+</main>
+<footer class="band sec"><div class="in"><nav>
+  <a href="/de/">simonhedrich.com</a><a href="/de/imprint/">Impressum</a><a href="/de/privacy/">Datenschutz</a>
+</nav></div></footer>
+<script is:inline>
+{
+
+// Whole stay: 26.01. → 19.06.2027
+const D = s => { const [d, m] = s.split('.').map(Number); return Date.UTC(2027, m - 1, d); };
+const A = D('26.01'), B = D('19.06'), pct = s => ((D(s) - A) / (B - A) * 100).toFixed(2) + '%';
+const span = (a, b, c, extra = '') => `<i style="left:${pct(a)};width:calc(${pct(b)} - ${pct(a)});background:var(--${c});${extra}"></i>`;
+const months = [['01.02', 'Feb'], ['01.03', 'Mär'], ['01.04', 'Apr'], ['01.05', 'Mai'], ['01.06', 'Jun']];
+document.getElementById('stay').innerHTML =
+  `<div class="months">${months.map(([d, n]) => `<span style="left:${pct(d)}">${n}</span>`).join('')}</div>` +
+  `<div class="bar">${span('26.01', '30.01', 'sand')}${span('30.01', '17.06', 'ground')}${span('08.02', '11.06', 'gdl')}` +
+  `${span('13.03', '29.03', 'free')}${span('17.06', '19.06', 'sand')}</div>` +
+  `<div class="ticks">${months.map(([d]) => `<i style="left:${pct(d)}"></i>`).join('')}</div>`;
+
+// Flight days, hours on the German clock from 00:00 of the departure day
+const TRIPS = {
+  out: {offset: -6, from: 9, to: 25, segs: [['af', 10.25, 11.75, 'FRA–Paris'], ['lay', 11.75, 12.75, '1 h'], ['af', 12.75, 24.0, 'Paris → Cancún']],
+        marks: [[10.25, 'ab 10:15', 'start'], [24.0, 'an 18:00 Ortszeit', 'end']]},
+  back: {offset: -7, from: 27, to: 43, segs: [['af', 28.25, 37.92, 'Cancún → Paris'], ['lay', 37.92, 40.33, '2 h 25'], ['af', 40.33, 41.67, 'FRA']],
+        marks: [[28.25, 'ab 21:15 Ortszeit', 'start'], [41.67, 'an 17:40', 'end']]}
+};
+const FILL = {af: 'var(--af)', lay: 'var(--lay)'};
+const hh = h => String(((Math.floor(h) % 24) + 24) % 24).padStart(2, '0');
+function chart(el, T) {
+  const draw = () => {
+    const W = el.clientWidth, H = el.clientHeight, m = {l: 4, r: 4};
+    const x = h => m.l + (h - T.from) * (W - m.l - m.r) / (T.to - T.from);
+    const step = W < 520 ? 4 : 2, by = 30, bh = 34;
+    let g = '';
+    for (let h = Math.ceil(T.from / step) * step; h <= T.to; h += step) {
+      const X = x(h), an = h === T.from ? 'start' : h === T.to ? 'end' : 'middle';
+      g += `<line x1="${X}" x2="${X}" y1="20" y2="${H - 34}" stroke="var(--line)"/>`;
+      g += `<text x="${X}" y="12" text-anchor="${an}">${hh(h)}</text>`;
+      g += `<text x="${X}" y="${H - 14}" text-anchor="${an}" style="font-size:12px">${hh(h + T.offset)}</text>`;
+    }
+    g += `<text x="${W - 4}" y="${H - 1}" text-anchor="end" style="font-size:11.5px">Zeit in Cancún</text>`;
+    T.segs.forEach(([k, a, b, t]) => {
+      const X = x(a), w = Math.max(2, x(b) - x(a));
+      g += `<rect x="${X}" y="${by}" width="${w}" height="${bh}" rx="3" fill="${FILL[k]}"/>`;
+      if (w > t.length * 7.2 + 10) g += `<text x="${X + w / 2}" y="${by + bh / 2 + 4.5}" text-anchor="middle" style="fill:#fff;font-weight:500">${t}</text>`;
+    });
+    T.marks.forEach(([h, t, an]) => { g += `<text class="t" x="${x(h)}" y="${by + bh + 18}" text-anchor="${an}">${t}</text>`; });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Zeitleiste des Flugtags">${g}</svg>`;
+  };
+  new ResizeObserver(draw).observe(el);
+}
+chart(document.getElementById('out'), TRIPS.out);
+chart(document.getElementById('back'), TRIPS.back);
+
+}
+</script>
+</body>
+</html>
