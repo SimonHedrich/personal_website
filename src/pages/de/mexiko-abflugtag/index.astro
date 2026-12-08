@@ -1,0 +1,229 @@
+---
+/**
+ * Departure day 26.01.2027: Heidehof → Frankfurt T3, planned trains (ICE 76 + ICE 1014) as a
+ * branching timeline with alternatives (reserve tram, ICE 204, car) and the airport time budget.
+ * Standalone page (no site layout), not linked from the navigation, noindex.
+ * Source: life/mexico/fluege/anreise/ in the notes vault.
+ */
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simon in Mexiko · Abflugtag</title>
+<meta name="description" content="Abflugtag 26.01.2027: Heidehof → Frankfurt T3, Züge, Ausweichverbindungen und Zeitrechnung am Flughafen.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style is:global>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#17231f,#e6ede9);--muted:light-dark(#56655f,#9aaba4);
+--line:light-dark(#d6ddd8,#2a3832);--soft:light-dark(#f1f5f2,#17211d);--band:light-dark(#1d6b58,#143f34);--band-ink:#f4faf7;
+--tram:light-dark(#7d8d86,#6b7d76);--ice:light-dark(#c8202f,#e5484f);
+--af:light-dark(#2f5d9e,#5f8fd6);--af2:light-dark(#b9cbe6,#34507a);--car:light-dark(#d9a441,#c99a3c);--warn:light-dark(#c8202f,#ff7b7b);
+--ok:light-dark(#1d8a6b,#3fb08d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.top{background:var(--band);color:var(--band-ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+h1,h2{font-family:'Source Serif 4 Variable',Georgia,serif;font-weight:650;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(21px,2.4vw,26px);margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));margin-top:22px;border-top:2px solid color-mix(in srgb,var(--band-ink) 60%,transparent)}
+.fg{padding:14px 18px 4px 0}
+.fg .k{font-size:14px;opacity:.9}
+.fg .v{font:600 clamp(26px,3.2vw,36px)/1.1 'JetBrains Mono',monospace;margin-top:4px;white-space:nowrap}
+.fg .d{font-size:14px;opacity:.9}
+.sec{border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.tl{position:relative;min-width:980px;height:300px}
+.tl>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 12px 'JetBrains Mono',monospace;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg text.in{fill:#fff;stroke:none;pointer-events:none}
+svg text.in.dk{fill:#1d1a12}
+svg text.ax{font-weight:400;fill:var(--muted)}
+svg [data-tip]{cursor:help}
+svg .hit{stroke:transparent;stroke-width:14;fill:none}
+svg rect[data-tip]:hover{opacity:.8}
+#tip{position:absolute;z-index:2;pointer-events:none;background:var(--ink);color:var(--bg);font:14px/1.4 'IBM Plex Sans',sans-serif;padding:7px 10px;border-radius:5px;max-width:300px;white-space:pre-line}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:4.2em 1fr;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.list .t{font:600 19px 'JetBrains Mono',monospace;white-space:nowrap}
+.list small{color:var(--muted);font-size:14px;margin-left:6px}
+.list li.air .t{color:var(--af)}
+.list li.end .t{color:var(--warn)}
+.list li.step .t{font-weight:400;color:var(--muted);font-size:16px}
+.tag{display:inline-block;font:600 12.5px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:3px;color:#fff;margin-right:6px;vertical-align:1px}
+.tag.tram{background:var(--tram)}.tag.ice{background:var(--ice)}.tag.ap{background:var(--af)}
+.verdict{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.verdict>div{border-top:5px solid var(--c);padding-top:8px}
+.verdict .k{font-size:14px;color:var(--muted)}
+.verdict .v{font:600 20px 'JetBrains Mono',monospace;white-space:nowrap}
+.verdict .d{font-size:13.5px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.verdict{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}}
+footer{font-size:14px;color:var(--muted)}footer a{color:inherit}footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <h1>Dienstag, 26.01.2027: Heidehof → Frankfurt T3</h1>
+  <div class="figs">
+    <div class="fg"><div class="k">Tram 1 ab Heidehof</div><div class="v">05:52</div><div class="d">Reserve: 06:02</div></div>
+    <div class="fg"><div class="k">ICE 76 ab KA Hbf</div><div class="v">06:37</div><div class="d">Mannheim: ICE 1014</div></div>
+    <div class="fg"><div class="k">Flughafen Fernbf</div><div class="v">07:38</div><div class="d">Ausweich ICE 204: 08:08</div></div>
+    <div class="fg"><div class="k">AF1519 ab T3</div><div class="v">10:15</div><div class="d">Gate zu ~09:55</div></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2>Timeline</h2>
+  <div class="scroll"><div class="tl" id="tl"><svg id="svg"></svg><div id="tip" hidden></div></div></div>
+</div></section>
+
+<section class="band sec"><div class="in two">
+  <div>
+    <h2>Plan</h2>
+    <ol class="list">
+      <li><span class="t">05:52</span><span><span class="tag tram">Tram 1</span>Heidehof ab</span></li>
+      <li><span class="t">06:03</span><span><span class="tag tram">S1</span>Europaplatz ab<small>Hbf 06:18</small></span></li>
+      <li><span class="t">06:37</span><span><span class="tag ice">ICE 76</span>Karlsruhe Hbf ab</span></li>
+      <li><span class="t">07:00</span><span><span class="tag ice">ICE 76</span>Mannheim Hbf an</span></li>
+      <li><span class="t">07:07</span><span><span class="tag ice">ICE 1014</span>Mannheim Hbf ab</span></li>
+      <li><span class="t">07:38</span><span><span class="tag ice">ICE 1014</span>Flughafen Fernbf an<small>Gl. Fern 6</small></span></li>
+      <li class="air"><span class="t">09:40</span><span><span class="tag ap">AF1519</span>Boarding<small>ca.</small></span></li>
+      <li class="end"><span class="t">09:55</span><span><span class="tag ap">AF1519</span>Gate schließt<small>ca.</small></span></li>
+      <li class="air"><span class="t">10:15</span><span><span class="tag ap">AF1519</span>Abflug T3 → Paris CDG</span></li>
+    </ol>
+  </div>
+  <div>
+    <h2>Zeitrechnung Flughafen</h2>
+    <ol class="list">
+      <li class="air"><span class="t">10:15</span><span>Abflug</span></li>
+      <li class="end"><span class="t">09:55</span><span>Gate schließt</span></li>
+      <li class="air"><span class="t">09:30</span><span>Am Gate sein</span></li>
+      <li class="step"><span class="t">−15</span><span>Weg zum Gate<small>Schengen, keine Passkontrolle</small></span></li>
+      <li class="step"><span class="t">−30</span><span>Sicherheitskontrolle<small>üblich 10–20</small></span></li>
+      <li class="step"><span class="t">−15</span><span>Fernbf → Sky Line → T3</span></li>
+      <li><span class="t">08:30</span><span>Spätestens am Fernbahnhof</span></li>
+    </ol>
+    <div class="verdict">
+      <div style="--c:var(--ok)"><div class="k">entspannt</div><div class="v">≤ 07:40</div><div class="d">Plan 07:38</div></div>
+      <div style="--c:color-mix(in srgb,var(--ok) 45%,var(--car))"><div class="k">ideal</div><div class="v">≤ 08:00</div><div class="d">30 min Reserve</div></div>
+      <div style="--c:var(--car)"><div class="k">knapp</div><div class="v">≤ 08:30</div><div class="d">ICE 204 08:08</div></div>
+      <div style="--c:var(--warn)"><div class="k">zu knapp</div><div class="v">&gt; 08:30</div><div class="d">nächster ICE 09:08</div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band sec"><div class="in"><nav>
+  <a href="/de/">simonhedrich.com</a><a href="/de/imprint/">Impressum</a><a href="/de/privacy/">Datenschutz</a>
+</nav></div></footer>
+<script is:inline>
+{
+const M = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const F = M('05:45'), T = M('10:22');
+const COL = {tram: 'var(--tram)', ice: 'var(--ice)', ap: 'var(--af)', ap2: 'var(--af2)', car: 'var(--car)'};
+// legs: [lane, from, to, kind, label, tip, show time]
+const L = [
+  [1,'05:52','06:01','tram','1','Tram 1\nHeidehof 05:52 → Europaplatz/Postgalerie (U) 06:01',1],
+  [1,'06:03','06:12','tram','S1','S1\nEuropaplatz/Postgalerie (U) 06:03 → Bahnhofsvorplatz 06:12',1],
+  [1,'06:37','07:00','ice','ICE 76','ICE 76\nKarlsruhe Hbf 06:37 → Mannheim Hbf 07:00',1],
+  [1,'07:07','07:38','ice','ICE 1014','ICE 1014\nMannheim Hbf 07:07 → Frankfurt Flughafen Fernbf 07:38 (Gl. Fern 6)',1],
+  [1,'07:38','07:53','ap','→ T3','Fernbf → Brücke → Sky Line → Terminal 3\n15 min geplant (Sky Line alle 2–3 min)',1],
+  [1,'07:53','08:23','ap','Kontrolle','Sicherheitskontrolle T3, Ebene 3\n30 min geplant, üblich 10–20'],
+  [1,'08:23','08:38','ap','Gate','Weg zum Gate\n15 min geplant'],
+  [1,'08:38','09:40','ap2','Puffer','Puffer am Gate: 62 min'],
+  [1,'09:40','09:55','ap','Board','Boarding ca. 09:40\nGate schließt ca. 09:55',1],
+  [0,'06:02','06:11','tram','1','Tram 1 (Reserve)\nHeidehof 06:02 → Europaplatz/Postgalerie (U) 06:11',1],
+  [0,'06:13','06:22','tram','S1','S1\nEuropaplatz/Postgalerie (U) 06:13 → Bahnhofsvorplatz 06:22'],
+  [2,'06:59','07:22','ice','ICE 204','ICE 204\nKarlsruhe Hbf 06:59 → Mannheim Hbf 07:22',1],
+  [2,'07:22','07:33','ice2','','ICE 204 hält in Mannheim Hbf\n07:22–07:33'],
+  [2,'07:33','08:08','ice','ICE 204','ICE 204\nMannheim Hbf 07:33 → Frankfurt Flughafen Fernbf 08:08',1],
+  [2,'08:08','08:23','ap','→ T3','Fernbf → Sky Line → Terminal 3\n15 min',1],
+  [2,'08:23','08:53','ap','Kontrolle','Sicherheitskontrolle\n30 min geplant'],
+  [2,'08:53','09:08','ap','Gate','Weg zum Gate\n15 min'],
+  [2,'09:08','09:40','ap2','Puffer','Puffer am Gate: 32 min'],
+  [3,'06:45','08:15','car','Auto','Familie fährt ab Karlsruhe Hbf\nspätestens 06:45 los · A5, 75–100 min · Kiss & Fly T3',1],
+  [3,'08:15','08:45','ap','Kontrolle','Sicherheitskontrolle\n30 min geplant'],
+  [3,'08:45','09:00','ap','Gate','Weg zum Gate\n15 min'],
+  [3,'09:00','09:40','ap2','Puffer','Puffer am Gate: 40 min'],
+];
+// transfers on a lane: [lane, from, to, tip]
+const Wt = [
+  [1,'05:46','05:52','Heidehof, Tram 1 Richtung Durlach'],
+  [1,'06:01','06:03','Umstieg Europaplatz/Postgalerie (U)\nverfügbar 2 min · nötig ~2 min (gleiche Haltestelle)'],
+  [1,'06:12','06:37','Umstieg zum ICE 76\n6 min Fußweg Bahnhofsvorplatz → Hbf, an 06:18\nverfügbar 25 min · nötig ~9 min'],
+  [1,'07:00','07:07','Umstieg Mannheim Hbf\nverfügbar 7 min · nötig ~5 min'],
+  [0,'06:11','06:13','Umstieg Europaplatz/Postgalerie (U)\nverfügbar 2 min · nötig ~2 min'],
+  [2,'06:42','06:59','Warten auf ICE 204, Karlsruhe Hbf'],
+];
+// branches: [fromLane, fromTime, toLane, toTime, tip]
+const B = [
+  [1,'05:48',0,'06:02','Tram 05:52 verpasst oder fällt aus\n→ Tram 1 um 06:02 (10 min später)'],
+  [0,'06:22',1,'06:37','Bahnhofsvorplatz 06:22 → 6 min zu Fuß → Hbf 06:28 → ICE 76 um 06:37\nverfügbar 15 min · nötig ~9 min'],
+  [1,'06:25',2,'06:42','ICE 76 fällt aus\n→ ICE 204 ab Karlsruhe Hbf 06:59 (22 min ab 06:37)'],
+  [1,'07:01',2,'07:27','Anschluss ICE 1014 verpasst oder Ausfall\n→ ICE 204 ab Mannheim 07:33 (steht ab 07:22)\nverfügbar 33 min · nötig ~5 min'],
+  [2,'06:43',3,'06:45','ICE 76 und ICE 204 fallen aus\n→ Familie holt am Karlsruhe Hbf ab'],
+];
+const svg = document.getElementById('svg'), box = document.getElementById('tl'), tip = document.getElementById('tip');
+const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const draw = () => {
+  const W = box.clientWidth, H = box.clientHeight, m = {l: 8, r: 8};
+  const xm = t => m.l + (t - F) * (W - m.l - m.r) / (T - F), x = s => xm(M(s));
+  const Y = [44, 120, 196, 254], BH = [18, 26, 18, 18];
+  let g = `<rect x="0" y="${Y[1] - 24}" width="${W}" height="48" fill="var(--soft)"/>`;
+  for (let t = Math.ceil(F / 30) * 30; t <= T; t += 30) {
+    const X = xm(t), s = String(t / 60 | 0).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+    g += `<line x1="${X}" x2="${X}" y1="22" y2="${H - 18}" stroke="var(--line)"/>`;
+    if (t % 60 === 0) g += `<text class="ax" x="${X}" y="${H - 3}" text-anchor="middle">${s}</text>`;
+  }
+  g += `<rect x="${x('08:30')}" y="22" width="${x('10:22') - x('08:30')}" height="${H - 40}" fill="var(--warn)" opacity=".07"/>`;
+  g += `<line x1="${x('09:55')}" x2="${x('09:55')}" y1="18" y2="${H - 18}" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g += `<text x="${x('09:55') - 4}" y="${H - 22}" text-anchor="end" style="fill:var(--warn)">Gate zu 09:55</text>`;
+  g += `<line x1="${x('10:15')}" x2="${x('10:15')}" y1="18" y2="${H - 18}" stroke="var(--ink)" stroke-width="2"/>`;
+  g += `<text x="${x('10:15') - 4}" y="14" text-anchor="end">Abflug 10:15</text>`;
+  g += `<text x="${x('08:30') + 4}" y="14" style="fill:var(--muted);font-weight:400">ab 08:30 zu knapp</text>`;
+  B.forEach(([la, ta, lb, tb, tp]) => {
+    const x1 = x(ta), y1 = Y[la] + (lb > la ? BH[la] / 2 : -BH[la] / 2), x2 = x(tb), y2 = Y[lb], c = (x1 + x2) / 2;
+    const d = `M${x1},${y1} C${c},${y1} ${c},${y2} ${x2},${y2}`;
+    g += `<path d="${d}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 3"/><path class="hit" d="${d}" data-tip="${esc(tp)}"/>`;
+  });
+  Wt.forEach(([l, a, b, tp]) => {
+    g += `<line x1="${x(a)}" x2="${x(b)}" y1="${Y[l]}" y2="${Y[l]}" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 3"/>`;
+    g += `<line class="hit" x1="${x(a)}" x2="${x(b)}" y1="${Y[l]}" y2="${Y[l]}" data-tip="${esc(tp)}"/>`;
+  });
+  L.forEach(([l, a, b, k, lab, tp, tl]) => {
+    const X = x(a), w = Math.max(2, x(b) - X), h = BH[l], y = Y[l] - h / 2;
+    const fill = k === 'ice2' ? 'color-mix(in srgb,var(--ice) 35%,var(--bg))' : COL[k];
+    g += `<rect x="${X + .5}" y="${y}" width="${w - 1}" height="${h}" rx="3" fill="${fill}" data-tip="${esc(tp)}"/>`;
+    if (lab && lab.length * 7.4 + 4 < w) g += `<text class="in${k === 'car' ? ' dk' : ''}" x="${X + w / 2}" y="${Y[l] + 4.2}" text-anchor="middle"${k === 'ap2' ? ' style="fill:var(--ink)"' : ''}>${esc(lab)}</text>`;
+    if (tl) g += `<text x="${X}" y="${l === 0 ? y - 6 : y + h + 15}">${a}</text>`;
+  });
+  svg.innerHTML = g;
+};
+const ro = new ResizeObserver(draw); ro.observe(box);
+const show = e => {
+  const el = e.target.closest('[data-tip]');
+  if (!el) { tip.hidden = true; return; }
+  tip.textContent = el.getAttribute('data-tip'); tip.hidden = false;
+  const r = box.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, tw = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(4, px - tw / 2), box.clientWidth - tw - 4) + 'px';
+  tip.style.top = (py > 150 ? py - tip.offsetHeight - 14 : py + 18) + 'px';
+};
+svg.addEventListener('pointermove', show);
+svg.addEventListener('pointerdown', show);
+svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+}
+</script>
+</body>
+</html>
