@@ -12,7 +12,7 @@ const s = t(lang);
       <span class="yr meta">{p.year}</span>
       <span class="t">
         {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}
-        <span class="v">{p.venue[lang]}</span>
+        <span class="v">{p.venue[lang]}{p.pdf && <> · <a href={p.pdf} target="_blank" rel="noopener">PDF</a></>}</span>
       </span>
       <span class="act">{p.bibtex && <button class="btn" type="button" data-bib={p.bibtex}>{s.copyBibtex}</button>}</span>
     </li>

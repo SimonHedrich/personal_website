@@ -4,6 +4,8 @@ export interface Publication {
   title: string;
   venue: { en: string; de: string };
   url?: string;
+  /** Secondary link to the PDF, shown after the venue. */
+  pdf?: string;
   bibtex?: string;
 }
 
@@ -11,12 +13,14 @@ export const publications: Publication[] = [
   {
     year: '2026',
     title: 'Real-Time Object Recognition with Neural Networks on Embedded Platforms',
-    venue: { en: "Master's thesis · Hochschule Karlsruhe, with inovex", de: 'Masterarbeit · Hochschule Karlsruhe, bei inovex' },
+    venue: { en: "Master's thesis · Hochschule Karlsruhe, with inovex · Zenodo", de: 'Masterarbeit · Hochschule Karlsruhe, bei inovex · Zenodo' },
+    url: 'https://doi.org/10.5281/zenodo.24789169',
     bibtex: `@mastersthesis{hedrich2026realtime,
   author = {Hedrich, Simon},
   title  = {Real-Time Object Recognition with Neural Networks on Embedded Platforms},
   school = {Hochschule Karlsruhe},
-  year   = {2026}
+  year   = {2026},
+  doi    = {10.5281/zenodo.24789169}
 }`,
   },
   {
@@ -29,7 +33,8 @@ export const publications: Publication[] = [
     year: '2025',
     title: 'Generative Outpainting for Robust Human Pose Estimation from Partial Views',
     venue: { en: 'Conference paper · with M. Möller and A. Laubenheimer', de: 'Konferenzbeitrag · mit M. Möller und A. Laubenheimer' },
-    url: 'https://www.h-ka.de/fileadmin/Hochschule_Karlsruhe_HKA/Bilder_WE-ISRG/Publications/Generative_Outpainting_for_Robust_Human_Pose_Estimation_from_Partial_Views.pdf',
+    url: 'https://www.h-ka.de/isrg/student-issues/outpainting',
+    pdf: 'https://www.h-ka.de/fileadmin/Hochschule_Karlsruhe_HKA/Bilder_WE-ISRG/Publications/Generative_Outpainting_for_Robust_Human_Pose_Estimation_from_Partial_Views.pdf',
     bibtex: `@inproceedings{moeller2025outpainting,
   author = {M{\\"o}ller, Matthias and Hedrich, Simon and Laubenheimer, Astrid},
   title  = {Generative Outpainting for Robust Human Pose Estimation from Partial Views},
