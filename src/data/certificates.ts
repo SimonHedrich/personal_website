@@ -5,8 +5,8 @@ export interface Certificate {
 }
 
 export const certificates: Certificate[] = [
-  { title: 'Certified STACKIT AI Engineer Fundamentals', pdf: '/certificates/stackit-ai-engineer-fundamentals.pdf' },
-  { title: 'Certified STACKIT Cloud Engineer Fundamentals', pdf: '/certificates/stackit-cloud-engineer-fundamentals.pdf' },
-  { title: 'Certified STACKIT Security Engineer Fundamentals', pdf: '/certificates/stackit-security-engineer-fundamentals.pdf' },
-  { title: 'Certified STACKIT Partner Fundamentals', pdf: '/certificates/stackit-partner-fundamentals.pdf' },
+  { title: 'STACKIT AI Engineer Fundamentals', pdf: '/certificates/stackit-ai-engineer-fundamentals.pdf' },
+  { title: 'STACKIT Cloud Engineer Fundamentals', pdf: '/certificates/stackit-cloud-engineer-fundamentals.pdf' },
+  { title: 'STACKIT Security Engineer Fundamentals', pdf: '/certificates/stackit-security-engineer-fundamentals.pdf' },
+  { title: 'STACKIT Partner Fundamentals', pdf: '/certificates/stackit-partner-fundamentals.pdf' },
 ];
