@@ -26,6 +26,7 @@ export const ui = {
     aboutText:
       'Since 2022 I have been at inovex in Karlsruhe, from an internship through both theses to my current role as a working student in Data & AI. Recent work there: compact animal detectors for embedded hardware, synthetic training data from diffusion models, and multi-agent systems with guardrails.',
     publications: 'Publications & talks',
+    certificates: 'Certificates',
     copyBibtex: 'BibTeX',
     copied: 'BibTeX copied',
     copyFailed: 'Copy blocked by the browser',
@@ -59,6 +60,7 @@ export const ui = {
     aboutText:
       'Seit 2022 bin ich bei inovex in Karlsruhe: vom Praktikum über Bachelor- und Masterarbeit bis zu meiner aktuellen Stelle als Werkstudent im Bereich Daten & KI. Zuletzt habe ich dort kompakte Tierdetektoren für Embedded-Hardware gebaut, Trainingsdaten mit Diffusionsmodellen erzeugt und Multi-Agenten-Systeme mit Guardrails entwickelt.',
     publications: 'Veröffentlichungen & Vorträge',
+    certificates: 'Zertifikate',
     copyBibtex: 'BibTeX',
     copied: 'BibTeX kopiert',
     copyFailed: 'Kopieren vom Browser blockiert',

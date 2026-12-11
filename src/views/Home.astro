@@ -6,6 +6,7 @@ import Publications from '../components/Publications.astro';
 import binturong from '../assets/master-thesis/binturong-generated.jpg';
 import { t, localize, type Lang } from '../i18n';
 import { projectsFor, slugOf } from '../projects';
+import { certificates } from '../data/certificates';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -59,6 +60,13 @@ const rest = projects.filter((p) => p !== featured);
     <h2 class="section-title">{s.publications}</h2>
     <Publications lang={lang} />
   </section>
+
+  <section class="block">
+    <h2 class="section-title">{s.certificates}</h2>
+    <ul class="certs">
+      {certificates.map((c) => <li><a href={c.pdf} target="_blank" rel="noopener">{c.title}</a><span class="meta">PDF</span></li>)}
+    </ul>
+  </section>
 </Base>
 <style>
   .hero { display: grid; gap: 14px; max-width: 34em; padding-top: 12px; }
@@ -75,5 +83,8 @@ const rest = projects.filter((p) => p !== featured);
   .text p { margin: 0; }
   .more { color: var(--accent); text-decoration: none; }
   .more:hover { text-decoration: underline; }
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; }
+  .certs li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .certs li:last-child { border-bottom: 1px solid var(--line); }
   .about p { margin: 0; max-width: var(--measure); font-size: 17px; }
 </style>
