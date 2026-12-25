@@ -1,0 +1,19 @@
+---
+/**
+ * Compact card (global `.inline-card`) for a project inside a text (MDX: `<ProjectCard slug="name" />`, available in
+ * posts and projects without import): cover left when the project has one, title, summary –
+ * in the reader's language. The build fails on an unknown slug.
+ */
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { langOf, localize, t } from '../i18n';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const p = await getEntry('projects', `${lang}/${slug}`);
+if (!p) throw new Error(`ProjectCard: unknown project "${slug}"`);
+---
+<a class:list={['inline-card', { nocover: !p.data.cover }]} href={localize(`/projects/${slug}/`, lang)}>
+  {p.data.cover && <Image src={p.data.cover} alt="" widths={[140, 280]} sizes="140px" />}
+  <span class="text"><span class="meta">{t(lang).projectLabel}</span><strong>{p.data.title}</strong><span class="sum">{p.data.summary}</span></span>
+</a>

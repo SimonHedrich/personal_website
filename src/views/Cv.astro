@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectRef from '../components/ProjectRef.astro';
+import OrgRef from '../components/OrgRef.astro';
+import { cv, cvLinks, checkCvLinks } from '../data/cv';
+import { projectsFor, slugOf } from '../projects';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const c = cv[lang];
+const projects = await projectsFor(lang);
+checkCvLinks(projects.map((p) => slugOf(p.id)));
+const titleOf = (slug: string) => projects.find((p) => slugOf(p.id) === slug)!.data.title;
+const sections = [
+  { h: c.headings.experience, items: c.experience },
+  { h: c.headings.education, items: c.education },
+  { h: c.headings.volunteering, items: c.volunteering },
+];
+---
+<Base title={s.cvTitle}>
+  <section class="head">
+    <h1 class="display">{s.cvTitle}</h1>
+    <p>{s.lede}</p>
+  </section>
+  {sections.map((sec) => (
+    <section class="block">
+      <h2 class="section-title">{sec.h}</h2>
+      <ol class="tl">
+        {sec.items.map((e) => (
+          <li id={e.id}>
+            <span class="when meta">{e.period}</span>
+            <div>
+              <strong>{cvLinks[e.id]?.title ? <ProjectRef slug={cvLinks[e.id].title!} lang={lang}>{e.title}</ProjectRef> : e.title}</strong>
+              <span class="place">{e.org ? <OrgRef org={e.org} lang={lang}>{e.place}</OrgRef> : e.place}</span>
+              {e.note && <span class="note">{cvLinks[e.id]?.note ? <ProjectRef slug={cvLinks[e.id].note!} lang={lang}>{e.note}</ProjectRef> : e.note}</span>}
+              {cvLinks[e.id]?.projects && (
+                <span class="projs">{cvLinks[e.id].projects!.map((p, i) => <>{i > 0 && ' · '}{typeof p === 'string' ? <ProjectRef slug={p} lang={lang} /> : <ProjectRef slug={p.slug} lang={lang}>{p.prefix[lang]}{titleOf(p.slug)}</ProjectRef>}</>)}</span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <section class="block">
+    <h2 class="section-title">{c.headings.languages}</h2>
+    <ul class="langs">{c.languages.map((l) => <li><strong>{l.name}</strong> <span class="meta">{l.level}</span></li>)}</ul>
+  </section>
+  <section class="block">
+    <h2 class="section-title">{c.headings.skills}</h2>
+    <dl class="skills">
+      {c.skills.map((g) => (<><dt class="meta">{g.group}</dt><dd><ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul></dd></>))}
+    </dl>
+  </section>
+</Base>
+<style>
+  .head { display: grid; gap: 10px; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; }
+  .head p { margin: 0; color: var(--muted); max-width: var(--measure); }
+  .block { display: grid; gap: 14px; }
+  .tl { list-style: none; margin: 0; padding: 0; display: grid; }
+  .tl li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; }
+  .tl li + li { border-top: 1px solid var(--line); }
+  .tl li:first-child { padding-top: 0; }
+  .tl li:last-child { padding-bottom: 0; }
+  @media (max-width: 600px) { .tl li { grid-template-columns: minmax(0, 1fr); } }
+  .when { font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .tl strong { font-weight: 600; display: block; }
+  .place { display: block; color: var(--muted); }
+  .note { display: block; font-size: 15px; margin-top: 2px; }
+  .tl li { scroll-margin-top: 24px; }
+  .projs { display: block; font-size: 15px; margin-top: 2px; }
+  .langs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .langs strong { font-weight: 600; }
+  .skills { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 12px 20px; margin: 0; }
+  @media (max-width: 600px) { .skills { grid-template-columns: minmax(0, 1fr); gap: 6px; } .skills dd { margin-bottom: 10px; } }
+  .skills dt { padding-top: 3px; }
+  .skills dd { margin: 0; }
+</style>

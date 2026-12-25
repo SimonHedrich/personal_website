@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { t, type Lang } from '../i18n';
+import { projectsFor } from '../projects';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const projects = await projectsFor(lang);
+---
+<Base title={s.projects} description={s.projectsIntro}>
+  <section class="head">
+    <h1 class="display">{s.projects}</h1>
+    <p>{s.projectsIntro}</p>
+  </section>
+  <ProjectList projects={projects} lang={lang} />
+</Base>
+<style>
+  .head { display: grid; gap: 10px; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; }
+  .head p { margin: 0; color: var(--muted); }
+</style>

@@ -1,0 +1,35 @@
+---
+/** Compact project rows: period, title, context (organisations · type), summary, tags. */
+import type { CollectionEntry } from 'astro:content';
+import ProjectContext from './ProjectContext.astro';
+import { localize, type Lang } from '../i18n';
+interface Props { projects: CollectionEntry<'projects'>[]; lang: Lang }
+const { projects, lang } = Astro.props;
+const slug = (id: string) => id.split('/')[1];
+---
+<ul class="plist">
+  {projects.map((p) => (
+    <li>
+      <span class="when meta">{p.data.period}</span>
+      <div class="body">
+        <h3><a href={localize(`/projects/${slug(p.id)}/`, lang)}>{p.data.title}</a></h3>
+        <p class="ctx meta"><ProjectContext data={p.data} lang={lang} /></p>
+        <p>{p.data.summary}</p>
+        <ul class="tags">{p.data.tags.slice(0, 3).map((tg) => <li>{tg}</li>)}</ul>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .plist { list-style: none; margin: 0; padding: 0; display: grid; }
+  .plist > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 6px 20px; padding: 18px 0; }
+  .plist > li + li { border-top: 1px solid var(--line); }
+  .plist > li:first-child { padding-top: 0; }
+  .plist > li:last-child { padding-bottom: 0; }
+  @media (max-width: 640px) { .plist > li { grid-template-columns: minmax(0, 1fr); } }
+  .when { font-variant-numeric: tabular-nums; padding-top: 4px; }
+  .body { display: grid; gap: 6px; min-width: 0; max-width: var(--measure); }
+  h3 { margin: 0; font: 600 1.2rem/1.3 var(--display); }
+  p { margin: 0; }
+  .tags { margin-top: 4px; }
+</style>

@@ -1,0 +1,86 @@
+---
+/**
+ * Blog article: back link, tags · month and year, title, summary, cover, optional table of
+ * contents, body. Body text runs at ~75 characters; figures, tables and code may use the full
+ * page width. MDX gets Figure, PostCard and ProjectCard without imports.
+ */
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Figure from '../components/Figure.astro';
+import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { postPath, translationOf, monthYear, type Post } from '../blog';
+import { tagLabel } from '../data/blogTags';
+import { t, localize, type Lang } from '../i18n';
+interface Props { post: Post; lang: Lang }
+const { post, lang } = Astro.props;
+const s = t(lang);
+const d = post.data;
+const { Content, headings } = await render(post);
+const other = await translationOf(post);
+const alternates = lang === 'en' ? { en: postPath(post), de: postPath(other) } : { en: postPath(other), de: postPath(post) };
+/** Table of contents: h2 with their h3 nested; the footnotes heading is left out. */
+const toc: { text: string; slug: string; sub: { text: string; slug: string }[] }[] = [];
+if (d.toc) for (const h of headings) {
+  if (h.slug === 'footnote-label') continue;
+  if (h.depth === 2) toc.push({ text: h.text, slug: h.slug, sub: [] });
+  else if (h.depth === 3 && toc.length) toc.at(-1)!.sub.push({ text: h.text, slug: h.slug });
+}
+---
+<Base title={d.title} description={d.summary} alternates={alternates} image={d.cover} noindex={d.unlisted} ogType="article">
+  <article class="post">
+    <header class="head">
+      <a class="back meta" href={localize('/blog/', lang)}>← {s.backToBlog}</a>
+      <span class="meta">{[...d.tags.map((tg) => tagLabel(tg, lang)), monthYear(d.published, lang)].join(' · ')}</span>
+      <h1 class="display">{d.title}</h1>
+      <p class="sum">{d.summary}</p>
+    </header>
+    <Image class="cover" src={d.cover} alt={d.coverAlt} widths={[640, 920, 1840]} sizes="(max-width: 920px) 100vw, 920px" loading="eager" />
+    {toc.length > 0 && (
+      <nav class="toc" aria-label={s.contents}>
+        <h2 class="section-title">{s.contents}</h2>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a>{h.sub.length > 0 && <ul>{h.sub.map((x) => <li><a href={`#${x.slug}`}>{x.text}</a></li>)}</ul>}</li>)}</ol>
+      </nav>
+    )}
+    <div class="body" style={`--footnotes: "${s.footnotes}"`}><Content components={{ Figure, PostCard, ProjectCard }} /></div>
+  </article>
+</Base>
+<style>
+  .post { display: grid; gap: 32px; }
+  .head { display: grid; gap: 12px; max-width: 75ch; }
+  .back { justify-self: start; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; }
+  .sum { margin: 0; font-size: 1.15rem; line-height: 1.5; color: var(--muted); }
+  /* The cover file is 3:2 (list, link preview); here it is cropped to 2:1 on wider screens so the text starts sooner. */
+  .cover { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line); }
+  @media (min-width: 720px) { .cover { aspect-ratio: 2 / 1; } }
+  .toc { display: grid; gap: 10px; }
+  .toc ol { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+  .toc ul { margin: 4px 0 0; padding-left: 1.2em; display: grid; gap: 4px; list-style: circle; }
+
+  /* Body: text at a readable measure, wide elements up to the page width. */
+  .body { font-size: 17px; line-height: 1.65; }
+  .body > :global(*) { max-width: 75ch; margin-block: 0; }
+  .body > :global(* + *) { margin-top: 1em; }
+  .body > :global(:is(figure, table, pre, .wide, .inline-card)) { max-width: none; }
+  .body > :global(figure) { margin-block: 2em; }
+  .body > :global(h2) { font: 600 1.5rem/1.25 var(--display); margin-top: 2.2em; scroll-margin-top: 16px; }
+  .body > :global(h3) { font: 600 1.2rem/1.3 var(--display); margin-top: 1.8em; scroll-margin-top: 16px; }
+  .body > :global(:is(h2, h3) + *) { margin-top: .6em; }
+  .body :global(ul), .body :global(ol) { padding-left: 1.2em; }
+  .body :global(li + li) { margin-top: .35em; }
+  .body :global(strong) { font-weight: 600; }
+  .body :global(code) { font: 400 .88em/1.5 var(--meta); }
+  .body :global(pre) { padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 2px; font-size: 14px; }
+  .body > :global(.footnotes) { max-width: none; }
+  .body > :global(table) { width: auto; min-width: min(100%, 75ch); border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .body :global(:is(th, td)) { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .body :global(:is(th, td):not([align])) { text-align: left; }
+  .body :global(th) { font-weight: 600; border-bottom-color: var(--fg); }
+  .body :global(blockquote) { margin-inline: 0; padding-left: 16px; border-left: 1px solid var(--line); color: var(--muted); }
+  .body :global(.footnotes) { margin-top: 3em; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  /* The Markdown engine labels footnotes in English for the whole build; the label shown is the page language's. */
+  .body :global(.footnotes h2) { font-size: 0; margin: 0 0 12px; }
+  .body :global(.footnotes h2)::after { content: var(--footnotes); font: 500 12.5px/1 var(--meta); letter-spacing: .08em; text-transform: uppercase; }
+</style>

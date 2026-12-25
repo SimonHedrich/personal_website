@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import DetectionFigure from '../components/DetectionFigure.astro';
+import ProjectList from '../components/ProjectList.astro';
+import ProjectContext from '../components/ProjectContext.astro';
+import Publications from '../components/Publications.astro';
+import binturong from '../assets/master-thesis/binturong-generated.jpg';
+import { t, localize, type Lang } from '../i18n';
+import { projectsFor, slugOf } from '../projects';
+import { certificates } from '../data/certificates';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const projects = await projectsFor(lang);
+const featured = projects.find((p) => p.data.featured)!;
+const rest = projects.filter((p) => p !== featured);
+---
+<Base>
+  <section class="hero">
+    <span class="meta">{s.kicker}</span>
+    <h1 class="display">Simon Hedrich</h1>
+    <p class="lede">{s.lede}</p>
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">{s.featured}</h2>
+    <article class="featured">
+      <div class="text">
+        <span class="meta"><ProjectContext data={featured.data} lang={lang} extra={[featured.data.end.slice(0, 4)]} /></span>
+        <h3><a href={localize(`/projects/${slugOf(featured.id)}/`, lang)}>{featured.data.title}</a></h3>
+        <p>{featured.data.summary}</p>
+        <ul class="tags">{featured.data.tags.slice(0, 3).map((tg) => <li>{tg}</li>)}</ul>
+        <a class="more meta" href={localize(`/projects/${slugOf(featured.id)}/`, lang)}>{s.readMore} →</a>
+      </div>
+      <DetectionFigure
+        src={binturong}
+        alt={lang === 'de' ? 'KI-generiertes Bild eines Binturongs auf einem Ast; beim Überfahren erscheint eine Detektionsbox.' : 'AI-generated image of a binturong on a branch; on hover a detection box appears.'}
+        label={s.detLabel}
+        box={{ x: 3.5, y: 4, w: 82, h: 87 }}
+        caption={lang === 'de' ? 'Ein KI-generierter Binturong aus dem Generatorvergleich der Arbeit.' : "An AI-generated binturong from the thesis's generator comparison."}
+        figLabel={`${s.figure} 1`}
+      />
+    </article>
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">{s.latest}</h2>
+    <ProjectList projects={rest.slice(0, 3)} lang={lang} />
+    <a class="all meta" href={localize('/projects/', lang)}>{s.allProjects} →</a>
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">{s.publications}</h2>
+    <Publications lang={lang} />
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">{s.certificates}</h2>
+    <ul class="certs">
+      {certificates.map((c) => <li><a href={c.pdf} target="_blank" rel="noopener">{c.title}</a></li>)}
+    </ul>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; gap: 14px; max-width: 34em; padding-top: 12px; }
+  .hero h1 { margin: 0; font-size: clamp(2.3rem, 6vw, 3.4rem); line-height: 1.03; }
+  .lede { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+  .block { display: grid; gap: 18px; }
+  .all { justify-self: start; margin-top: -8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 2px; color: var(--fg); text-decoration: none; transition: color .15s ease, border-color .15s ease; }
+  .all:hover { color: var(--accent); border-color: var(--accent); }
+  .featured { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
+  @media (max-width: 760px) { .featured { grid-template-columns: minmax(0, 1fr); } }
+  .text { display: grid; gap: 12px; min-width: 0; }
+  .text h3 { margin: 0; font: 600 1.55rem/1.2 var(--display); }
+  .text p { margin: 0; }
+  .more { color: var(--accent); text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; }
+  .certs li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; }
+  .certs li + li { border-top: 1px solid var(--line); }
+  .certs li:first-child { padding-top: 0; }
+  .certs li:last-child { padding-bottom: 0; }
+</style>

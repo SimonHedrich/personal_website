@@ -1,0 +1,19 @@
+---
+/**
+ * Compact card (global `.inline-card`) for a blog post inside a text (MDX: `<PostCard slug="name" />`, available in
+ * posts and projects without import): cover left, title, summary – in the reader's language.
+ * `slug` is the post's file name; the build fails on an unknown one.
+ */
+import { Image } from 'astro:assets';
+import { postsFor, postPath, nameOf, monthYear } from '../blog';
+import { langOf, t } from '../i18n';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const p = (await postsFor(lang, true)).find((q) => nameOf(q.id) === slug);
+if (!p) throw new Error(`PostCard: unknown post "${slug}"`);
+---
+<a class="inline-card" href={postPath(p)}>
+  <Image src={p.data.cover} alt="" widths={[140, 280]} sizes="140px" />
+  <span class="text"><span class="meta">{t(lang).post} · {monthYear(p.data.published, lang)}</span><strong>{p.data.title}</strong><span class="sum">{p.data.summary}</span></span>
+</a>

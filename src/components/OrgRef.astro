@@ -1,0 +1,47 @@
+---
+/**
+ * Organisation or place name as a plain link to its website (new tab, no underline, teal on
+ * hover). A mouse hover (300 ms, src/scripts/hovercard.ts) or keyboard focus opens a card with
+ * the logo, also a link, and a few words; on the logo's hover each logo part fades from the
+ * text colour to its original colour. The link text is the slot, or the short name. All
+ * markup is phrasing content (spans), so it may sit inside a paragraph.
+ */
+import { orgs, type OrgId } from '../data/orgs';
+import { t, type Lang } from '../i18n';
+interface Props { org: OrgId; lang: Lang }
+const { org, lang } = Astro.props;
+const o = orgs[org];
+const s = t(lang);
+const id = `org-${org}-${Math.random().toString(36).slice(2, 8)}`;
+const [w, h] = o.size;
+const text = Astro.slots.has('default') ? await Astro.slots.render('default') : o.short;
+---
+<a class="org-link" href={o.url[lang]} target="_blank" rel="noopener" data-hovercard data-card={id} set:html={text} /><span id={id} popover class="hovercard org-card" data-layout={o.layout} role="group" aria-label={o.name}>
+  <a class="logo" href={o.url[lang]} target="_blank" rel="noopener" tabindex="-1" aria-label={`${o.name} – ${s.website}`} style={`width: ${w}px; height: ${h}px`}>
+    {o.parts.map((p) => (
+      <span class="part" style={`--src: url(${p.src}); --hover: ${p.hover}; --rest: var(--${p.rest ?? 'fg'})`}></span>
+    ))}
+    {o.mark && <img class="mark" src={o.mark} alt="" width={w} height={h} loading="lazy" />}
+  </a>
+  <span class="about">{o.about[lang]}</span>
+</span>
+
+<script>
+  import { initHoverCards } from '../scripts/hovercard';
+  initHoverCards();
+</script>
+
+<style>
+  .org-link { text-decoration: none; }
+  .org-card[data-layout='row'] { grid-template-columns: auto auto; gap: 16px; }
+  .org-card[data-layout='row'] .about { max-width: 11rem; text-wrap: balance; }
+  .logo { position: relative; display: block; max-width: 100%; }
+  .part, .mark { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .part {
+    background: var(--rest); transition: background-color .25s ease;
+    mask: var(--src) no-repeat left center / contain; -webkit-mask: var(--src) no-repeat left center / contain;
+  }
+  .mark { object-fit: contain; object-position: left center; }
+  .logo:hover .part { background: var(--hover); }
+  .about { color: var(--muted); text-wrap: pretty; }
+</style>

@@ -1,0 +1,23 @@
+---
+/** /blog/ and /de/blog/: heading, intro line, listed posts newest first (empty until the first post). */
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { postsFor } from '../blog';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const posts = await postsFor(lang);
+---
+<Base title={s.navBlog} description={s.blogIntro}>
+  <section class="head">
+    <h1 class="display">{s.navBlog}</h1>
+    <p>{s.blogIntro}</p>
+  </section>
+  {posts.length > 0 && <PostList posts={posts} lang={lang} />}
+</Base>
+<style>
+  .head { display: grid; gap: 10px; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; }
+  .head p { margin: 0; color: var(--muted); max-width: var(--measure); }
+</style>

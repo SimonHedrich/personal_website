@@ -1,0 +1,13 @@
+---
+/**
+ * Context line of a project: organisations first (each an OrgRef card), then the kind of
+ * work, then any extra items (period, year), separated by " · ".
+ */
+import type { CollectionEntry } from 'astro:content';
+import OrgRef from './OrgRef.astro';
+import type { Lang } from '../i18n';
+interface Props { data: CollectionEntry<'projects'>['data']; lang: Lang; extra?: string[] }
+const { data, lang, extra = [] } = Astro.props;
+const texts = [data.type, ...extra].filter(Boolean) as string[];
+---
+{data.orgs.map((o, i) => <>{i > 0 && ' · '}<OrgRef org={o} lang={lang} /></>)}{texts.map((x, i) => <>{(i > 0 || data.orgs.length > 0) && ' · '}{x}</>)}
